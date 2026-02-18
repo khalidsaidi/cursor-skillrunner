@@ -1,0 +1,32 @@
+{
+  "name": "cursor-skillrunner",
+  "displayName": "SkillRunner",
+  "description": "Browse, install, and run skills from Cursor",
+  "version": "0.1.0",
+  "publisher": "khalidsaidi",
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Other"],
+  "activationEvents": ["onCommand"],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      { "command": "skillrunner.search", "title": "SkillRunner: Search Skills" },
+      { "command": "skillrunner.install", "title": "SkillRunner: Install Skill" },
+      { "command": "skillrunner.run", "title": "SkillRunner: Run Skill" },
+      { "command": "skillrunner.plan", "title": "SkillRunner: Plan Skill" },
+      { "command": "skillrunner.openDashboard", "title": "SkillRunner: Open Dashboard" },
+      { "command": "skillrunner.cursorInstall", "title": "SkillRunner: Cursor Install Skill" }
+    ]
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.2.0",
+    "typescript": "^5.6.0"
+  }
+}
