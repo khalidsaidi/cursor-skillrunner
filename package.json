@@ -4,19 +4,103 @@
   "description": "Browse, install, and run skills from Cursor",
   "version": "0.1.0",
   "publisher": "khalidsaidi",
-  "engines": { "vscode": "^1.85.0" },
-  "categories": ["Other"],
-  "activationEvents": ["onCommand"],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/khalidsaidi/cursor-skillrunner.git"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand",
+    "onView:skillrunner.installedSkillsView",
+    "onView:skillrunner.recentRunsView"
+  ],
   "main": "./dist/extension.js",
   "contributes": {
     "commands": [
-      { "command": "skillrunner.search", "title": "SkillRunner: Search Skills" },
-      { "command": "skillrunner.install", "title": "SkillRunner: Install Skill" },
-      { "command": "skillrunner.run", "title": "SkillRunner: Run Skill" },
-      { "command": "skillrunner.plan", "title": "SkillRunner: Plan Skill" },
-      { "command": "skillrunner.openDashboard", "title": "SkillRunner: Open Dashboard" },
-      { "command": "skillrunner.cursorInstall", "title": "SkillRunner: Cursor Install Skill" }
-    ]
+      {
+        "command": "skillrunner.search",
+        "title": "SkillRunner: Search Skills"
+      },
+      {
+        "command": "skillrunner.install",
+        "title": "SkillRunner: Install Skill"
+      },
+      {
+        "command": "skillrunner.run",
+        "title": "SkillRunner: Run Skill"
+      },
+      {
+        "command": "skillrunner.plan",
+        "title": "SkillRunner: Plan Skill"
+      },
+      {
+        "command": "skillrunner.openDashboard",
+        "title": "SkillRunner: Open Dashboard"
+      },
+      {
+        "command": "skillrunner.cursorInstall",
+        "title": "SkillRunner: Cursor Install Skill"
+      },
+      {
+        "command": "skillrunner.runFromTree",
+        "title": "Run Skill"
+      },
+      {
+        "command": "skillrunner.planFromTree",
+        "title": "View Plan"
+      },
+      {
+        "command": "skillrunner.refreshSkills",
+        "title": "Refresh"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "skillrunner",
+          "title": "SkillRunner",
+          "icon": "$(extensions)"
+        }
+      ]
+    },
+    "views": {
+      "skillrunner": [
+        {
+          "id": "skillrunner.installedSkillsView",
+          "name": "Installed Skills"
+        },
+        {
+          "id": "skillrunner.recentRunsView",
+          "name": "Recent Runs"
+        }
+      ]
+    },
+    "menus": {
+      "view/item/context": [
+        {
+          "command": "skillrunner.runFromTree",
+          "when": "view == skillrunner.installedSkillsView || view == skillrunner.recentRunsView",
+          "group": "inline"
+        },
+        {
+          "command": "skillrunner.planFromTree",
+          "when": "view == skillrunner.installedSkillsView",
+          "group": "inline"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "skillrunner.refreshSkills",
+          "when": "view == skillrunner.installedSkillsView || view == skillrunner.recentRunsView",
+          "group": "navigation"
+        }
+      ]
+    }
   },
   "scripts": {
     "compile": "tsc -p ./",
